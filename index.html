@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latin❌ Fashion Valley</title>
+  <link rel = "icon" type = "image/x-icon" href = "favicon-32x32.png">
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════
+  FONTS
+  Loading three typefaces from Google Fonts:
+    • Playfair Display  → headlines, pull-quotes (editorial authority)
+    • Source Serif 4    → body text (comfortable long-form reading)
+    • IBM Plex Mono     → captions, labels, metadata (documentary feel)
+  ═══════════════════════════════════════════════════════════════════
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel = "stylesheet" href = "style.css">
+</head>
+
+<body>
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════
+  READING PROGRESS BAR (visual element only — JS controls the width)
+  ═══════════════════════════════════════════════════════════════════
+  -->
+  <div id="progress-bar" role="progressbar" aria-label="Reading progress"></div>
+
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════
+  SITE HEADER
+  Publication branding bar across the top.
+  ═══════════════════════════════════════════════════════════════════
+  -->
+  <header class="site-header">
+    <span class="publication">COMM 155</span>
+    <span class="issue-label">6/11/2026</span>
+  </header>
+
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════
+  MAIN ARTICLE
+  The <article> element wraps the entire report.
+  ═══════════════════════════════════════════════════════════════════
+  -->
+  <article>
+
+    <!-- ── HERO: title, subtitle, and byline ─────────────────────── -->
+    <header class="article-hero">
+      <p class="eyebrow">Field Report &bull; Fashion Valley</p>
+
+      <h1>The Gentrification of Fashion Valley</h1>
+
+      <p class="deck">
+        How does the existence of a mainstream mall change the cultural 
+        environment of the region surrounding it?
+      </p>
+
+      <div class="meta-rule"></div>
+
+      <div class="byline">
+        <span>By <strong>Shawn Wang</strong></span>
+        <span>Photography by <strong>Shawn Wang</strong></span>
+        <span>Published <strong>06/11/2026</strong></span>
+        <span>~10 min read</span>
+      </div>
+    </header>
+
+
+    <!-- ── ARTICLE BODY ───────────────────────────────────────────── -->
+    <div class="article-body">
+
+      <!-- Opening paragraph with drop cap -->
+      <p class="prose drop-cap">
+        From my experience visiting Fashion Valley, admittedly not the first 
+        time thanks to my girlfriend (lol), I personally would say that Fashion 
+        Valley itself has been thoroughly gentrified over the years. However, 
+        I would also make the argument that fashion valley was not the turning 
+        point for the gentrification of the region around it. I’ll go into this 
+        in more detail shortly.
+      </p>
+
+      <!-- ── PHOTO 1: wide — opening landscape ─────────────────── -->
+      <!--
+        figure.figure-wide = breaks out to the full article width
+        The .photo-slot handles click-to-upload behavior (see JS below).
+      -->
+        <img src = "IMG_7652.png">
+        <figcaption>
+          <span class="caption-label">Fig. 01</span>
+          <span
+            class="caption-text"
+            role="textbox"
+            aria-label="Caption for figure 1"
+            data-placeholder="Click to write a caption…"
+          >Main entrance to Fashion Valley</span>
+        </figcaption>
+      </figure>
+
+
+      <p class="prose">
+        Fashion Valley was first built in 1969 by an American entrepreneur named 
+        Ernest W. Hahn whose legacy was building malls throughout America. 
+
+        Before the 1950’s, the Mission Valley area was mostly a rural area 
+        reserved for dairy farming and other agricultural activities. It’s 
+        important to note that since the last dairy farm closed in the 60’s, 
+        there exist no more of the dairy farming industry that used to inhabit 
+        the area. Moving into the 50’s, the commercial development of Mission 
+        Valley started with Hotel Circle (1953) which can now be found right 
+        off of the interstate 8 and just a few minutes from Fashion Valley. 
+
+        The land that Fashion Valley currently sits on used to belong to 
+        Westgate Park (1957-1969), a baseball stadium that used to belong to the 
+        SD Padres. When Fashion Valley was being developed, this stadium was 
+        razed to make space for the new mall.
+
+        Since there’s not much information on the ethnic distribution of the 
+        population through the decades, I will refrain from making any 
+        assumptions on the change in peoples as years passed. However, it is 
+        interesting that even the San Diego County website doesn’t have any 
+        information on this pre-2018. Perhaps it just wasn’t considered to be 
+        very important, but it’s thought provoking to consider why now?
+
+      </p>
+
+
+      <h2 class="prose">Field Observations</h2>
+
+      <p class="prose">
+        I saw a noticeable lack of Latinx cultural representation despite the large Latino population that lives throughout San Diego County. Most of the stores appeared to be owned by large national or international corporations with little connection to the local community. The only major Latinx representation I observed was a single restaurant and a few posters of latinx models on posters inside of Pacsun. This is related to Jana Leo's ideas about gentrification, particularly her argument that gentrification is not only about changes in housing and economics but also about the transformation of cultural spaces. As consumers and businesses reshape neighborhoods, local identities and cultural expressions are pushed aside in favor of a more standardized and marketable environment. Fashion Valley reflects this process by prioritizing luxury brands and mainstream retail experiences over the cultures of the surrounding population. The limited presence of Latinx-owned businesses and cultural symbols suggests a form of cultural displacement. From Leo's perspective, this absence is significant because it demonstrates how gentrification can make certain groups feel less represented in spaces they should reasonably expect to see themselves reflected in. 
+      </p>
+
+      <p class="prose">
+        Gloria Anzaldúa's concept of the Borderlands is also related to this idea. Anzaldúa argues that the U.S.-Mexico border region is not simply a physical boundary but a cultural space shaped by the blending of Mexican, Indigenous, and American influences. I expected Fashion Valley to reflect some cultural hybridity. Instead, there was very little visible Latinx representation. Through Anzaldúa's lens, this absence is significant because it overlooks the unique cultural reality of the border region. The Borderlands are characterized by the coexistence of multiple identities, yet the mall presented a relatively uniform cultural environment that did not acknowledge the diverse communities that shape San Diego.
+      </p>
+
+      <p class = "prose">
+        Lastly, bell hooks' ideas about who is centered within social and cultural spaces is displayed very openly at Fashion Valley. The mall caters primarily to mainstream consumers while Latinx culture that is such an important part of San Diego's population and identity is cast aside. This should raise questions about who the mall is designed for and whose experiences are being prioritized. Fashion Valley's limited Latinx representation reflects this dynamic because it presents a version of San Diego that does not fully reflect the diversity of the people who live there. 
+      </p>
+
+
+        <img src = "IMG_7649.png">
+        <figcaption>
+          <span class="caption-label">Fig. 02</span>
+          <span
+            class="caption-text"
+            role="textbox"
+            aria-label="Caption for figure 2"
+            data-placeholder="Click to write a caption…"
+          >Some posters sitting on top of the shelves at Pacsun</span>
+        </figcaption>
+      </figure>
+
+
+      <h2 class="prose">Reflections and Findings</h2>
+
+      <p class="prose">
+        Self-reflection: How did being in this space make me feel? 
+
+        Being at Fashion Valley felt like fun, but really a bit of artificial fun that didn’t really sit with me after leaving. I think this is an intentional part of the design of the space because hooking people in and making them lose that feeling after leaving makes for a great business model. It really felt like the mall was much more concerned about its tenant stores rather than the citizens inside it.
+
+      </p>
+
+      <p class="prose">
+        Did your perspective shift during your time there? 
+
+        Not really. I had always known that Fashion Valley was a pretty gentrified area, especially because I never interacted with the area before its gentrification. I do think it’s important to note that my perspectives on things did change during the research for this project as I learned more and more about the history behind the land that the mall sits on.
+
+      </p>
+
+      <p class="prose">
+        Has Fashion Valley erased, transformed, or commodified Latinx culture nearby? 
+
+        Fashion Valley has definitely been part of the erasure of the Latinx culture in the surrounding area. I wouldn’t say that it was the thing that ultimately caused the erasure, but I do think that it had a chance to be something that would bring Latinx culture back to the area, but chose not to do so. The developers, owners, and tenants have chosen profit over cultural representation. While I can’t fault them for this decision, I do think they can do better.
+
+      </p>
+
+      <p class="prose">
+        Are there signs of resistance or reclamation at or near the site? 
+
+        Unfortunately, I didn’t really find any representation for Bell Hook’s ideas on resistance. It seems like people have just simply accepted that this is the way of life and they would rather benefit from following suit rather than the harder path of fighting for something better. Again, it’s a pretty reasonable decision and I can’t fault anyone for choosing it, but I also think there is something to be said about how if we don’t demand better of corporations and developers, they’ll never see the need for change.
+
+      </p>
+
+
+      <!-- ── PHOTO 3: wide — wildlife or mid-ground scene ──────── -->
+        <img src = "IMG_7647.png" />
+        <figcaption>
+          <span class="caption-label">Fig. 03</span>
+          <span
+            class="caption-text"
+            role="textbox"
+            aria-label="Caption for figure 3"
+            data-placeholder="Click to write a caption…"
+          >The only Latinx restaurant in the entire mall, tucked away into a corner opposite of the way people get in</span>
+        </figcaption>
+      </figure>
+
+      <div class="gallery">
+ 
+      <!-- Replace src values with your own image paths or URLs -->
+      <!-- Add or remove <figure> blocks freely — the grid reflows on its own -->
+ 
+      <figure class="gallery__item">
+        <img src="IMG_7645.png" alt="Sample image 1" />
+        <figcaption>Looking out into the region around Fashion Valley. Notice 
+            how there doesn't really seem to be any Latinx influence anymore
+        </figcaption>
+      </figure>
+ 
+      <figure class="gallery__item">
+        <img src="IMG_7646.png" alt="Sample image 2" />
+        <figcaption>
+            Advertisement for the only Latin inspired restaurant in the 
+            entire mall
+        </figcaption>
+      </figure>
+ 
+      <figure class="gallery__item">
+        <img src="IMG_7648.png" alt="Sample image 3" />
+        <figcaption>
+            The main food court. Notice how the Latin restaurant isn't found 
+            here and instead the space is taken up by more mainstream options
+        </figcaption>
+      </figure>
+ 
+      <figure class="gallery__item">
+        <img src="IMG_7650.png" alt="Sample image 4" />
+        <figcaption>
+            Another set of posters in Pacsun that give <em> some </em> Latinx 
+            representation
+        </figcaption>
+      </figure>
+ 
+      <figure class="gallery__item">
+        <img src="IMG_7651.png" alt="Sample image 5" />
+        <figcaption>
+            Some of the only local representation is found in small stalls
+        </figcaption>
+      </figure>
+ 
+      <figure class="gallery__item">
+        <img src="IMG_7653.png" alt="Sample image 6" />
+        <figcaption>
+            One of the very few instances of Latinx culture affecting the mall
+            itself lies in the architecture that closely resembles the look of
+            many regional buildings
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="video-transcript">
+        <video controls>
+            <source src="IMG_7717 (1).mp4" type="video/mp4">
+        </video>
+        <div class="transcript">
+            <p>
+                What's up? So this is a different day now because last time I 
+                came, I forgot that I needed to record a video, unfortunately.
+                But now I'm here, and we're going to record a video and just 
+                kind of talk about the area around Fashion Valley. I think it's 
+                really interesting to kind of see, like, this area is, like, 
+                this used to be farmland, and now a lot of it is just, like,
+                I don't know, regular construction housing, right? A lot of it 
+                has been industrialized and modularized so that it's all kind of 
+                modern. And even up top there, you can see there's all these, I
+                think those are apartments. I can't really tell for sure, but 
+                there's a lot of development here, I guess. And I don't know, 
+                it's interesting looking at it, because a lot of it is very 
+                modern, like you can see over there. Those are all pretty modern.
+                But if you look over towards more of the mountainside up top,
+                I don't know if you can see or not, but a lot of the construction 
+                up there is still very traditional. So it's really interesting 
+                to see kind of how, you know, the fact that there's a mall here 
+                meant that there was more industrialization around these areas.
+                And it's created almost like a complete split, right? On this 
+                side of Fashion Valley, it's these. And then on the other side, 
+                you have the more traditional version. I just think it's really 
+                interesting. And I don't know, I think you could make an argument 
+                to say that Fashion Valley is a borderland because of it.
+            </p>
+        </div>
+    </div>
+
+  </article><!-- /article -->
+</body>
+</html>

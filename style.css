@@ -1,0 +1,603 @@
+/*
+═══════════════════════════════════════════════════════════════════
+  style.css — Field Report Blog Stylesheet
+  Linked by: index.html
+  Covers: design tokens, reset, layout, typography, components
+═══════════════════════════════════════════════════════════════════
+*/
+
+/*
+─────────────────────────────────────────
+DESIGN TOKENS
+All colors, sizes, and spacing live here
+as CSS custom properties so they're easy
+to change in one place.
+─────────────────────────────────────────
+*/
+:root {
+  --color-bg:        #F7F5F0;   /* warm off-white page background      */
+  --color-ink:       #1A1A18;   /* near-black for headings & body text  */
+  --color-muted:     #6B6B62;   /* warm slate for secondary text        */
+  --color-accent:    #C8873A;   /* amber — used sparingly for emphasis  */
+  --color-rule:      #E2DED7;   /* pale warm line for borders           */
+  --color-caption-bg:#EFECE6;   /* very light tint behind captions      */
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Source Serif 4', Georgia, serif;
+  --font-mono:    'IBM Plex Mono', 'Courier New', monospace;
+
+  --max-prose:   680px;   /* comfortable reading column width     */
+  --max-wide:    960px;   /* wider container for full-bleed images */
+  --gutter:       clamp(1.25rem, 5vw, 3rem); /* responsive side padding */
+}
+
+/*
+─────────────────────────────────────────
+RESET & BASE
+Strip browser defaults, set box model,
+and establish base typography.
+─────────────────────────────────────────
+*/
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/*
+─────────────────────────────────────────
+READING PROGRESS BAR
+A thin amber line at the very top of the
+viewport that fills as the user scrolls.
+Updated by script.js.
+─────────────────────────────────────────
+*/
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;                        /* JS sets this to 0–100%          */
+  background-color: var(--color-accent);
+  z-index: 100;
+  transition: width 0.1s linear;
+}
+
+/*
+─────────────────────────────────────────
+SITE HEADER
+Publication name + issue label at the top.
+─────────────────────────────────────────
+*/
+.site-header {
+  border-bottom: 1px solid var(--color-rule);
+  padding: 1.25rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-header .publication {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-muted);
+}
+
+.site-header .issue-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/*
+─────────────────────────────────────────
+ARTICLE HERO (top section)
+Large, wide container for the report's
+title, deck, and byline.
+─────────────────────────────────────────
+*/
+.article-hero {
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 6rem) var(--gutter) clamp(2rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.article-hero .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-accent);
+  margin-bottom: 1.25rem;
+}
+
+.article-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  max-width: 800px;
+  margin-bottom: 1.5rem;
+}
+
+/* Italic "deck" subtitle beneath the main headline */
+.article-hero .deck {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  color: var(--color-muted);
+  max-width: 600px;
+  margin-bottom: 2.5rem;
+  line-height: 1.45;
+}
+
+/* Thin rule separating the headline from the byline metadata */
+.article-hero .meta-rule {
+  width: 40px;
+  height: 2px;
+  background: var(--color-accent);
+  margin-bottom: 1.25rem;
+}
+
+.article-hero .byline {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+
+.byline strong {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+/*
+─────────────────────────────────────────
+ARTICLE BODY LAYOUT
+The main content column. Body copy is
+constrained to --max-prose width for
+readability; images can break out wider.
+─────────────────────────────────────────
+*/
+.article-body {
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter);
+}
+
+/*
+Helper: centers a block and constrains it
+to the comfortable reading-column width.
+*/
+.prose {
+  max-width: var(--max-prose);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/*
+─────────────────────────────────────────
+BODY TYPOGRAPHY
+Paragraphs, headings, and drop cap for
+the opening paragraph.
+─────────────────────────────────────────
+*/
+.article-body p {
+  margin-bottom: 1.5rem;
+  color: var(--color-ink);
+}
+
+/* The very first paragraph gets a large decorative drop cap */
+.article-body p.drop-cap::first-letter {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 4.5em;
+  line-height: 0.75;
+  float: left;
+  margin-right: 0.1em;
+  margin-top: 0.1em;
+  color: var(--color-accent);
+}
+
+.article-body h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  margin: 3rem 0 1rem;
+  color: var(--color-ink);
+  max-width: var(--max-prose);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.article-body h3 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin: 2rem 0 0.75rem;
+  color: var(--color-ink);
+  max-width: var(--max-prose);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/*
+─────────────────────────────────────────
+PULL QUOTE
+A highlighted excerpt that breaks out of
+the prose column for visual variety.
+─────────────────────────────────────────
+*/
+.pull-quote {
+  border-left: 3px solid var(--color-accent);
+  margin: 2.5rem auto;
+  padding: 0.5rem 0 0.5rem 2rem;
+  max-width: 560px;
+}
+
+.pull-quote p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  line-height: 1.35;
+  color: var(--color-ink);
+  margin-bottom: 0.75rem !important;
+}
+
+.pull-quote cite {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-muted);
+}
+
+/*
+─────────────────────────────────────────
+SECTION DIVIDER
+A subtle decorative break between major
+sections of the report.
+─────────────────────────────────────────
+*/
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: var(--max-prose);
+  margin: 3rem auto;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-rule);
+}
+
+.section-divider span {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+/*
+═══════════════════════════════════════════════════════════════════
+PHOTO FIGURES
+Two variants:
+  1. .figure-prose   → fits inside the reading column
+  2. .figure-wide    → breaks out to the wider article container
+Both share the same caption styling below.
+═══════════════════════════════════════════════════════════════════
+*/
+
+/* --- Shared figure base --- */
+figure {
+  margin: 2.5rem 0;
+}
+
+/*
+Variant 1: prose-width image
+Stays within the 680px reading column.
+*/
+figure.figure-prose {
+  max-width: var(--max-prose);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/*
+Variant 2: wide image
+Stretches to the full --max-wide container.
+Good for landscapes and panoramic shots.
+*/
+figure.figure-wide {
+  max-width: 100%;   /* already constrained by .article-body */
+}
+
+/* The image placeholder box shown when no real photo is loaded */
+.photo-slot {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-rule);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  transition: background-color 0.2s;
+}
+
+.photo-slot:hover {
+  background-color: #d8d4cd;
+}
+
+/* Taller aspect ratio for wide figures; shorter for prose */
+figure.figure-wide .photo-slot  { aspect-ratio: 16 / 7; }
+figure.figure-prose .photo-slot { aspect-ratio: 4 / 3;  }
+
+/* The actual <img> that is shown once the user uploads a photo */
+.photo-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;   /* hidden until a file is chosen; JS will show it */
+}
+
+/* Icon + label inside the placeholder */
+.photo-slot .placeholder-icon {
+  font-size: 2rem;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.photo-slot .placeholder-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.photo-slot .placeholder-hint {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-accent);
+  pointer-events: none;
+}
+
+/* Hidden file input, triggered by clicking the placeholder */
+.photo-slot input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+/*
+─────────────────────────────────────────
+FIGURE CAPTIONS
+The amber left-border is the design
+signature of this page.
+─────────────────────────────────────────
+*/
+figcaption {
+  background-color: var(--color-caption-bg);
+  border-left: 3px solid var(--color-accent);
+  padding: 0.75rem 1rem;
+  margin-top: 0;                /* flush to the image bottom           */
+}
+
+figcaption .caption-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-accent);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+/*
+The actual caption text — editable by the
+user because of contenteditable="true".
+*/
+figcaption .caption-text {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+  outline: none;
+  border-bottom: 1px dashed transparent;   /* invisible until focused  */
+  transition: border-color 0.2s;
+  display: block;
+}
+
+figcaption .caption-text:focus {
+  border-bottom-color: var(--color-accent); /* shows when editing       */
+}
+
+figcaption .caption-text:empty::before {
+  content: attr(data-placeholder);          /* ghost text when empty    */
+  color: #aaa9a2;
+}
+
+/*
+─────────────────────────────────────────
+ARTICLE FOOTER
+Tags, sharing cues, and closing note.
+─────────────────────────────────────────
+*/
+.article-footer {
+  border-top: 1px solid var(--color-rule);
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) var(--gutter);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--color-rule);
+  color: var(--color-muted);
+  border-radius: 2px;
+}
+
+.closing-note {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  max-width: var(--max-prose);
+}
+
+/*
+─────────────────────────────────────────
+RESPONSIVE TWEAKS
+Minor adjustments for narrow viewports.
+─────────────────────────────────────────
+*/
+@media (max-width: 600px) {
+  figure.figure-wide .photo-slot { aspect-ratio: 4 / 3; }
+
+  .pull-quote {
+    padding-left: 1.25rem;
+  }
+}
+
+/*
+─────────────────────────────────────────
+REDUCED MOTION
+Respect users who prefer less animation.
+─────────────────────────────────────────
+*/
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #progress-bar { transition: none; }
+}
+
+/* ─── Gallery grid ──────────────────────────────────────────────── */
+/*
+  auto-fill  → create as many columns as fit at the minimum width
+  minmax     → each column is at least --col-min wide, expands to fill space
+  Result: the grid automatically adds/removes columns as items are
+  added or the viewport changes — no media queries needed.
+*/
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--col-min), var(--col-max)));
+  gap: var(--gap);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+ 
+/* ─── Individual card ───────────────────────────────────────────── */
+.gallery__item {
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+ 
+.gallery__item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.13);
+}
+ 
+/* ─── Image ─────────────────────────────────────────────────────── */
+.gallery__item img {
+  width: 100%;
+  aspect-ratio: 3 / 2;   /* consistent crop regardless of source size */
+  object-fit: cover;
+  display: block;
+}
+ 
+/* ─── Caption ───────────────────────────────────────────────────── */
+.gallery__item figcaption {
+  padding: 0.6rem 0.85rem 0.75rem;
+  font-size: var(--caption-size);
+  color: var(--muted);
+  border-top: 1px solid #eee;
+  flex: 1;                /* pushes caption to bottom if heights differ */
+}
+ 
+/* ─── Reduced-motion ────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .gallery__item {
+    transition: none;
+  }
+}
+
+video{
+    max-width: 50%;
+}
+
+.video-transcript {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.transcript {
+  flex: 1;
+  max-height: 500px;   /* match roughly to video height */
+  overflow-y: auto;
+}
